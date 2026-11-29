@@ -111,6 +111,7 @@
         <ul class="nav-links">
           <li><a href="#about">Archive</a></li>
           <li><a href="#chapters">Chapters</a></li>
+          <li class="nav-signals" hidden><a href="#signals">Signals</a></li>
           <li><a href="#transmit">Transmit</a></li>
           <li><a href="#subscribe">Subscribe</a></li>
           <li><a href="/broadcast-notes.html">Press</a></li>
@@ -200,6 +201,21 @@
           </li>
 
         </ul>
+      </div>
+    </section>
+
+    <!-- ── INTERCEPTED SIGNALS ──
+         Live fragments from Instagram + Facebook, merged by The Herald
+         (gettheherald.app, business three-paper-masks). Hidden until real
+         fragments exist; the page never waits on it. See scripts/signals.js. -->
+    <section id="signals" aria-labelledby="signals-label" hidden
+             data-signals-src="https://gettheherald.app/api/public/businesses/three-paper-masks/signals">
+      <div class="container">
+        <h2 class="section-label" id="signals-label">Intercepted Signals</h2>
+        <p class="signals-intro">Additional fragments have been recovered from external channels.</p>
+        <p class="signals-status" role="status" aria-live="polite"></p>
+        <ol class="signals-list" aria-label="Recovered fragments, newest first"></ol>
+        <button type="button" class="signals-more" hidden>Recover earlier fragments →</button>
       </div>
     </section>
 
@@ -321,6 +337,7 @@
   </div>
 
   <script src="/scripts/main.js"></script>
+  <script src="/scripts/signals.js" defer></script>
 
   <!-- Tune-in loader — dynamically imports Three.js only when needed -->
   <script type="module">

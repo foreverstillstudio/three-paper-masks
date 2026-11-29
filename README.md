@@ -131,6 +131,33 @@ The contact form POSTs JSON to `/api/transmit` — this route returns 404 until 
 
 ---
 
+## Intercepted Signals (live Instagram + Facebook)
+
+The `#signals` section on the home page shows the newest Instagram and Facebook posts as
+"recovered fragments" — photographs, sequences (carousels), video fragments and text
+transmissions, each with a stable `SIG-####` reference, its date, the original caption,
+its source, and links to the original posts.
+
+- **Where the data comes from:** The Herald (`C:\foreverstill\herald`, gettheherald.app),
+  business `three-paper-masks`, endpoint
+  `/api/public/businesses/three-paper-masks/signals`. Herald merges both platforms
+  newest-first and folds a cross-post (same caption within 72 h) into one fragment with both
+  links. **All Meta tokens stay in Herald** — this site never sees one.
+- **How accounts get connected:** sign in at https://gettownsquare.app as
+  `three-paper-masks` (PIN in `C:\foreverstill\townsquare-logins.md`) → The Herald →
+  Connect Instagram / Connect Facebook. New posts appear within ~15 minutes; no site
+  deploy needed.
+- **It never blocks the page:** the section is `hidden` in the HTML and only appears once
+  real fragments arrive (`scripts/signals.js`, loaded `defer`). No fragments, no section —
+  nothing is ever invented.
+- **Failure handling:** Herald keeps the last good feed for 30 days and serves it if Meta
+  fails; the browser also keeps its last good copy. Either way the page says
+  "Signal temporarily unavailable. Previous fragments retained." Images whose Meta link
+  has expired show "Fragment degraded" with a link to the original.
+- **Local testing:** on `localhost` only, `?signals-src=<url>` points the section at
+  another feed, e.g. a Herald preview deploy:
+  `http://localhost:8080/?signals-src=https://<preview>.theherald.pages.dev/api/public/businesses/<slug>/signals`.
+
 ## Design notes
 
 - **WebGL tune-in:** scroll-driven Three.js intro — static resolves to a masked trio image as user scrolls. Fires once per browser. Mobile/no-WebGL gets plain fade-in.
