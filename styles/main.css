@@ -1329,6 +1329,7 @@ a.epk-asset-name:hover { color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; } /* film grain holds still */
   .signals-status::before { animation: none; }
   .signal-frame img { transition: none; }
 }

@@ -44,7 +44,7 @@ threepapermasks/
 │   │   ├── hero-poster.jpg        — Hero section bg
 │   │   ├── tune-target.jpg        — WebGL intro end-frame (16:9) ← YOU SUPPLY
 │   │   ├── og-image.jpg           — Social share image (1200×630) ← YOU SUPPLY
-│   │   └── grain.png              — Film grain texture ← YOU SUPPLY
+│   │   └── grain.png              — Film grain texture (seamless 200×200)
 │   ├── audio/
 │   │   └── transmission.mp3       — Ambient audio loop (compress to <300KB)
 │   └── videos/
@@ -67,7 +67,7 @@ threepapermasks/
 |------|------|
 | `assets/images/tune-target.jpg` | 16:9, high-contrast still of trio in masks, under 250KB |
 | `assets/images/og-image.jpg` | 1200×630px, dark bg, series title, rabbit motif |
-| `assets/images/grain.png` | Seamless noise PNG, 200×200px+, tileable |
+| `assets/images/grain.png` | Done 2026-12-01: seamless 200×200 greyscale noise, centred dark (mean ~60, sd ~47) so the 6% overlay keeps the #0F0F0F black instead of washing it grey. Gaussian noise, wrap-around 0.7 px blur for clumping, seed 20261201. Holds still under reduced motion |
 | `assets/videos/hero.mp4` | 540p H.264, loopable, no audio, under 500KB |
 | `assets/videos/chapter1thru4.mp4` / `.webm` | Chapters 1–4 film, 720p landscape (H.264 + VP9); source in `assets/videos/originals/` |
 | `assets/videos/chapters5thru8.mp4` / `.webm` | Chapters 5–8 film, 828×1120 portrait (H.264 CRF 23 + VP9 CRF 33, 30 fps). Source (76 MB HEVC): `C:\FSB\0Pictures\beauty-empire\threepapermasks\chapters5thru8\`. Its pages use `.chapter-video-wrap--portrait`; each chapter starts at its `data-start` second |
