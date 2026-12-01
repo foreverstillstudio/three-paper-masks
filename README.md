@@ -69,7 +69,8 @@ threepapermasks/
 | `assets/images/og-image.jpg` | 1200×630px, dark bg, series title, rabbit motif |
 | `assets/images/grain.png` | Seamless noise PNG, 200×200px+, tileable |
 | `assets/videos/hero.mp4` | 540p H.264, loopable, no audio, under 500KB |
-| `assets/videos/chapter-01.mp4` through `chapter-05.mp4` | Your chapter recordings |
+| `assets/videos/chapter1thru4.mp4` / `.webm` | Chapters 1–4 film, 720p landscape (H.264 + VP9); source in `assets/videos/originals/` |
+| `assets/videos/chapters5thru8.mp4` / `.webm` | Chapters 5–8 film, 828×1120 portrait (H.264 CRF 23 + VP9 CRF 33, 30 fps). Source (76 MB HEVC): `C:\FSB\0Pictures\beauty-empire\threepapermasks\chapters5thru8\`. Its pages use `.chapter-video-wrap--portrait`; each chapter starts at its `data-start` second |
 | `assets/audio/transmission.mp3` | Compress current 8.8MB file to under 300KB |
 
 ---

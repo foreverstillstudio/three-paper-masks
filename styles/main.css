@@ -507,6 +507,16 @@ footer {
   display: block;
 }
 
+/* Chapters 5–8 film is portrait (828×1120; some shots full height, some widescreen inside it).
+   A 16:9 frame shrank it to a third of the width, so the frame takes the film's own shape and
+   stays within the screen height. */
+.chapter-video-wrap--portrait {
+  aspect-ratio: 828 / 1120;
+  width: min(100%, calc(82vh * 828 / 1120));
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .chapter-caption {
   font-family: var(--serif);
   font-size: 1.25rem;
