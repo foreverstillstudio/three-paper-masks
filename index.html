@@ -125,8 +125,11 @@
     <!-- ── HERO ── -->
     <section id="hero" aria-labelledby="site-title">
       <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/hero-poster.jpg" aria-hidden="true">
-        <source src="/assets/videos/hero.webm" type="video/webm">
+        <!-- MP4 (H.264) first: every browser plays it, and it is the smaller file. WebKit can
+             stall on the VP9 WebM with no error, so it never falls back and the page never
+             finishes loading (Playwright WebKit, 2026-12-01). -->
         <source src="/assets/videos/hero.mp4"  type="video/mp4">
+        <source src="/assets/videos/hero.webm" type="video/webm">
       </video>
       <div class="hero-image-mobile" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>

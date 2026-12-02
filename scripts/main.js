@@ -140,13 +140,14 @@
 
       const start = parseFloat(v.dataset.start || 0);
 
-      /* Add WebM source first if available, then mp4 */
+      /* MP4 (H.264) first, then WebM: every browser plays the MP4, while WebKit can stall
+         on the VP9 WebM without an error and so never falls back to the next source. */
       if (v.dataset.webm) {
-        const s1 = document.createElement('source');
-        s1.type = 'video/webm'; s1.src = v.dataset.webm;
-        const s2 = document.createElement('source');
-        s2.type = 'video/mp4'; s2.src = v.dataset.src;
-        v.appendChild(s1); v.appendChild(s2);
+        const mp4 = document.createElement('source');
+        mp4.type = 'video/mp4'; mp4.src = v.dataset.src;
+        const webm = document.createElement('source');
+        webm.type = 'video/webm'; webm.src = v.dataset.webm;
+        v.appendChild(mp4); v.appendChild(webm);
         v.load();
       } else {
         v.src = v.dataset.src;
