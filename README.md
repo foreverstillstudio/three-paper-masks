@@ -43,8 +43,9 @@ threepapermasks/
 │   │   ├── rabbit-mask.png        — Easter egg icon
 │   │   ├── hero-poster.jpg        — Hero section bg
 │   │   ├── tune-target.jpg        — WebGL intro end-frame (16:9) ← YOU SUPPLY
-│   │   ├── og-image.jpg           — Social share image (1200×630) ← YOU SUPPLY
+│   │   ├── og-image.jpg           — Social share image (1200×630), rendered from brand/og.html
 │   │   └── grain.png              — Film grain texture (seamless 200×200)
+│   ├── icons/                     — favicon PNGs + manifest icons (192, 512, maskable 512)
 │   ├── audio/
 │   │   └── transmission.mp3       — Ambient audio loop (compress to <300KB)
 │   └── videos/
@@ -54,10 +55,21 @@ threepapermasks/
 │       ├── chapter-03.mp4
 │       ├── chapter-04.mp4
 │       └── chapter-05.mp4
+├── favicon.ico, favicon.svg, apple-touch-icon.png, site.webmanifest
+├── brand/                         — share-image + icon sources (in .vercelignore, never uploaded)
 ├── robots.txt
 ├── sitemap.xml
 └── README.md
 ```
+
+**Share image and icons (2026-12):** `brand/og.html` composes the share image from
+`tune-target.jpg` in the site's Cormorant Garamond with the rust accent; the favicon is the paper
+rabbit mask (`brand/mark.svg`, simpler `brand/mark-16.svg` for 16 px). Regenerate from
+`C:\WebsiteAudits\_tools`:
+`node brand-kit.mjs og <repo>/brand/og.html <repo>/assets/images/og-image.jpg --quality 86` and
+`node brand-kit.mjs icons <repo>/brand/mark.svg <out> --bg "#0F0F0F" --small <repo>/brand/mark-16.svg`
+(then put favicon.ico/.svg and apple-touch-icon.png at the root, the PNGs in `assets/icons/`).
+Every page's `og:image`/`twitter:image` is the absolute `https://www.threepapermasks.com/...` URL.
 
 ---
 
@@ -66,7 +78,7 @@ threepapermasks/
 | File | Spec |
 |------|------|
 | `assets/images/tune-target.jpg` | 16:9, high-contrast still of trio in masks, under 250KB |
-| `assets/images/og-image.jpg` | 1200×630px, dark bg, series title, rabbit motif |
+| `assets/images/og-image.jpg` | Done 2026-12: 1200×630 from `brand/og.html` (see above) |
 | `assets/images/grain.png` | Done 2026-12-01: seamless 200×200 greyscale noise, centred dark (mean ~60, sd ~47) so the 6% overlay keeps the #0F0F0F black instead of washing it grey. Gaussian noise, wrap-around 0.7 px blur for clumping, seed 20261201. Holds still under reduced motion |
 | `assets/videos/hero.mp4` | 540p H.264, loopable, no audio, under 500KB |
 | `assets/videos/chapter1thru4.mp4` / `.webm` | Chapters 1–4 film, 720p landscape (H.264 + VP9); source in `assets/videos/originals/` |
