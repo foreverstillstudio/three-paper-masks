@@ -612,7 +612,7 @@ footer {
     display: block;
     position: absolute;
     inset: 0;
-    background: url('/assets/images/hero-poster.jpg') center/cover no-repeat;
+    background: url('/assets/images/hero-poster.webp') center/cover no-repeat;
     opacity: 0.42;
     z-index: 0;
   }
